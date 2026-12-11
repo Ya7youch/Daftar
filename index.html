@@ -581,6 +581,7 @@ function todayStr(){const d=new Date();return ymd(d.getFullYear(),d.getMonth(),d
 function ymd(y,m,d){const t=new Date(Date.UTC(y,m,d));return t.toISOString().slice(0,10);}
 function parse(s){const [y,m,d]=s.split("-").map(Number);return {y,m:m-1,d};}
 function addPeriod(start,months,days){
+  if(months===1&&!days)return addPeriod(start,0,30); // «شهر» = 30 يوم بالضبط، لا أقل ولا أكثر
   const p=parse(start);
   if(months){
     const last=new Date(Date.UTC(p.y,p.m+months+1,0)).getUTCDate();
