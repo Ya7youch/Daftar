@@ -600,7 +600,8 @@ function durLabel(m,d){
 /* ---------- status ---------- */
 function status(it){
   if(it.stopped)return{k:"off",n:null,t:"لم يجدّد"};
-  const n=diffDays(todayStr(),it.end);
+  const t0=todayStr(),from=it.start&&it.start>t0?it.start:t0; // إذا تاريخ البداية بعد اليوم، الأيام الباقية تُحسب من البداية (30 لا أكثر)
+  const n=diffDays(from,it.end);
   if(n<0)return{k:"bad",n,t:"منتهي منذ "+(-n)+" يوم"};
   if(n<=SOON)return{k:"warn",n,t:n===0?"ينتهي اليوم":"باقي "+n+" يوم"};
   return{k:"ok",n,t:"باقي "+n+" يوم"};
